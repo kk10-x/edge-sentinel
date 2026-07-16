@@ -39,6 +39,8 @@ body {
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid #2a2f3a;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .status-live {
@@ -225,7 +227,7 @@ body {
 
 .feed-row {
   display: grid;
-  grid-template-columns: 90px 120px 1fr 80px;
+  grid-template-columns: 90px 120px 1fr auto;
   gap: 12px;
   font-size: 12px;
   padding: 6px 8px;
@@ -254,15 +256,22 @@ body {
 
 .feed-status {
   font-weight: 600;
-  text-align: right;
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border-radius: 999px;
+  justify-self: end;
 }
 
 .feed-allowed .feed-status {
   color: #3ecf8e;
+  background: #3ecf8e1f;
 }
 
 .feed-blocked .feed-status {
   color: #f2545b;
+  background: #f2545b1f;
 }
 
 @media (max-width: 800px) {
@@ -271,5 +280,43 @@ body {
   }
   .grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .app {
+    padding: 20px 16px 48px;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .feed-row {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "time ip status"
+      "ua ua ua";
+    row-gap: 4px;
+  }
+
+  .feed-time {
+    grid-area: time;
+  }
+
+  .feed-ip {
+    grid-area: ip;
+  }
+
+  .feed-status {
+    grid-area: status;
+  }
+
+  .feed-ua {
+    grid-area: ua;
+    white-space: normal;
+    font-size: 11px;
   }
 }
