@@ -12,6 +12,7 @@ const MAX_BUCKETS = 30;
 export default function App() {
   const [events, setEvents] = useState([]);
   const [connected, setConnected] = useState(false);
+  const [feedFilter, setFeedFilter] = useState("all"); // "all" | "allowed" | "blocked"
 
   useEffect(() => {
     const socket = io(SOCKET_URL);
@@ -77,14 +78,21 @@ export default function App() {
         </span>
       </header>
 
-      <StatCards stats={stats} />
+      <StatCards stats={stats} activeFilter={feedFilter} onFilterChange={setFeedFilter} />
 
       <div className="grid">
         <TrafficChart data={chartData} />
         <TopOffenders offenders={topOffenders} />
       </div>
 
-      <LiveFeed events={events.slice(-40).reverse()} />
+      <LiveFeed
+        events={events
+          .filter((e) => feedFilter === "all" || (feedFilter === "allowed" ? e.allowed : !e.allowed))
+          .slice(-40)
+          .reverse()}
+        filter={feedFilter}
+        onFilterChange={setFeedFilter}
+      />
     </div>
   );
 }
